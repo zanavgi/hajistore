@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ماڵپەڕی فەرمی کۆگای حاجی، باشترین شوێن بۆ کڕینی کاڵای کوالیتی بە نرخێکی گونجاو.">
+    <title>کۆگای حاجی | Haji Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        :root {
+            --primary-color: #0F172A; /* Slate 900 */
+            --secondary-color: #1E293B; /* Slate 800 */
+            --accent-color: #FACC15; /* Amber 400 - Goldish for Haji Store */
+            --accent-hover-color: #EAB308; /* Amber 500 */
+            --text-light: #F8FAFC; /* Slate 50 */
+            --text-dark: #CBD5E1; /* Slate 300 */
+            --border-color: #334155; /* Slate 700 */
+            --gradient-start: #FACC15; /* Amber 400 */
+            --gradient-end: #F59E0B; /* Amber 500 */
+        }
+
+        body {
+            font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            overflow-x: hidden;
+            direction: rtl; /* Set overall direction to RTL */
+            text-align: right; /* Default text alignment for Arabic/Kurdish */
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+            text-align: right;
+        }
+        
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--secondary-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-hover-color);
+        }
+
+        .section-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .section-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .typing-effect::after {
+            content: '|';
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .shimmer-button {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .shimmer-button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                60deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.15) 30%,
+                rgba(255, 255, 255, 0.3) 50%,
+                rgba(255, 255, 255, 0.15) 70%,
+                transparent 100%
+            );
+            transform: rotate(45deg);
+            transition: transform 0.7s ease-in-out;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .shimmer-button:hover::before {
+            transform: translate(25%, 25%) rotate(45deg);
+            opacity: 0;
+            transition: transform 0.7s ease-in-out, opacity 0.7s ease-in-out;
+        }
+
+        /* Infinite marquee animation - adjusted for RTL */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marqueeRTL 30s linear infinite;
+        }
+        .marquee-content:hover {
+            animation-play-state: paused;
+        }
+        @keyframes marqueeRTL {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(50%); } /* Scrolls right to left in RTL */
+        }
+
+        /* Simple parallax background effect */
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .parallax-hero {
+            background-image: url('https://picsum.photos/seed/store_hero/1920/1080');
+        }
+        .parallax-cta {
+            background-image: url('https://picsum.photos/seed/store_cta/1920/600');
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full z-50 bg-primary-color bg-opacity-95 backdrop-blur-sm shadow-lg border-b border-border-color">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#hero" class="text-2xl font-bold text-text-light hover:text-accent-color transition-colors duration-300">کۆگای <span class="text-accent-color">حاجی</span></a>
+            <div class="hidden md:flex space-x-8" dir="rtl">
+                <a href="#about" class="text-text-dark hover:text-text-light transition-colors duration-300">دەربارە</a>
+                <a href="#products" class="text-text-dark hover:text-text-light transition-colors duration-300">بەرهەمەکان</a>
+                <a href="#gallery" class="text-text-dark hover:text-text-light transition-colors duration-300">گەلەری</a>
+                <a href="#testimonials" class="text-text-dark hover:text-text-light transition-colors duration-300">ڕای کڕیاران</a>
+                <a href="#contact" class="text-text-dark hover:text-text-light transition-colors duration-300">پەیوەندی</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-text-light focus:outline-none" aria-label="Toggle mobile menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-secondary-color py-2 transition-all duration-300 ease-in-out" dir="rtl">
+            <a href="#about" class="block px-4 py-2 text-text-light hover:bg-accent-color hover:text-white transition-colors duration-300">دەربارە</a>
+            <a href="#products" class="block px-4 py-2 text-text-light hover:bg-accent-color hover:text-white transition-colors duration-300">بەرهەمەکان</a>
+            <a href="#gallery" class="block px-4 py-2 text-text-light hover:bg-accent-color hover:text-white transition-colors duration-300">گەلەری</a>
+            <a href="#testimonials" class="block px-4 py-2 text-text-light hover:bg-accent-color hover:text-white transition-colors duration-300">ڕای کڕیاران</a>
+            <a href="#contact" class="block px-4 py-2 text-text-light hover:bg-accent-color hover:text-white transition-colors duration-300">پەیوەندی</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="relative min-h-screen flex items-center justify-center text-center overflow-hidden parallax-bg parallax-hero bg-fixed" aria-labelledby="hero-heading">
+            <div class="absolute inset-0 bg-primary-color bg-opacity-70"></div>
+            <div class="relative z-10 px-4 py-16 max-w-4xl section-reveal">
+                <h1 id="hero-heading" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4 text-text-light drop-shadow-lg">
+                    باشترین کاڵا بە باشترین نرخ لە <span class="text-accent-color">کۆگای حاجی</span>
+                </h1>
+                <p class="text-lg sm:text-xl lg:text-2xl mb-8 text-text-dark typing-effect" data-words='["کاڵای کوالیتی بەرز", "خزمەتگوزاری گەیاندنی خێرا", "نرخی گونجاو بۆ هەمووان"]'></p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4" dir="rtl">
+                    <a href="#products" class="shimmer-button inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-gradient-to-r from-gradient-start to-gradient-end hover:from-accent-hover-color hover:to-accent-color transition-all duration-300 shadow-lg">
+                        بەرهەمەکانمان ببینە
+                    </a>
+                    <a href="#contact" class="inline-flex items-center justify-center px-8 py-3 border border-accent-color text-base font-medium rounded-md text-accent-color bg-transparent hover:bg-accent-color hover:text-white transition-all duration-300 shadow-md">
+                        پەیوەندیمان پێوە بکە
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-16 bg-secondary-color border-b border-border-color" aria-labelledby="about-heading">
+            <div class="container mx-auto px-4">
+                <div class="max-w-3xl mx-auto text-center section-reveal">
+                    <h2 id="about-heading" class="text-3xl sm:text-4xl font-bold mb-6 text-text-light">دەربارەی کۆگای حاجی</h2>
+                    <p class="text-lg text-text-dark leading-relaxed mb-4">
+                        <strong class="text-accent-color">کۆگای حاجی</strong> لە ساڵی 2000ەوە دامەزراوە و بووەتە یەکێک لە ناوەندە هەرە باوەڕپێکراوەکان بۆ دابینکردنی کاڵای جۆراوجۆر. ئێمە پابەندین بە پێشکەشکردنی کوالیتی بەرز و نرخی گونجاو بۆ هەموو کڕیارەکانمان.
+                    </p>
+                    <p class="text-lg text-text-dark leading-relaxed">
+                        ئامانجمان دابینکردنی ئەزموونێکی کڕینی ئاسان و دڵخۆشکەرە، لەگەڵ بەرهەمی نوێ و تازەترین مۆدێل لە جیهانی کاڵادا. ئێمە باوەڕمان بە پەیوەندییەکی بەردەوام و متمانە هەیە لەگەڵ کڕیارەکانمان.
+                    </p>
+                    <div class="mt-8">
+                        <a href="#contact" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-accent-color hover:bg-accent-hover-color transition-colors duration-300 shadow-md">
+                            زیاتر فێرببە
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" class="py-16 bg-primary-color border-b border-border-color" aria-labelledby="products-heading">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto text-center mb-12 section-reveal">
+                    <h2 id="products-heading" class="text-3xl sm:text-4xl font-bold mb-4 text-text-light">بەرهەمەکانمان</h2>
+                    <p class="text-lg text-text-dark">تەماشای بەرهەمە نوێ و باشترینەکانی کۆگاکەمان بکە.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Product Card 1 -->
+                    <div class="bg-secondary-color p-8 rounded-lg shadow-xl border border-border-color hover:border-accent-color transition-all duration-300 section-reveal group">
+                        <img src="https://picsum.photos/seed/product_electronics/400/300" alt="ئەلیکترۆنیات" class="w-full h-48 object-cover rounded-md mb-4 group-hover:scale-105 transition-transform duration-300">
+                        <h3 class="text-2xl font-semibold mb-4 text-text-light">ئەلیکترۆنیاتی نوێ</h3>
+                        <p class="text-text-dark">تازەترین مۆدێلی مۆبایل، لاپتۆپ و ئامێرە ئەلیکترۆنییەکانی تر.</p>
+                        <a href="#" class="mt-4 inline-block text-accent-color hover:text-accent-hover-color transition-colors duration-300 font-medium">زیاتر بزانە &rarr;</a>
+                    </div>
+
+                    <!-- Product Card 2 -->
+                    <div class="bg-secondary-color p-8 rounded-lg shadow-xl border border-border-color hover:border-accent-color transition-all duration-300 section-reveal group" style="transition-delay: 0.1s;">
+                        <img src="https://picsum.photos/seed/product_fashion/400/300" alt="پۆشاک" class="w-full h-48 object-cover rounded-md mb-4 group-hover:scale-105 transition-transform duration-300">
+                        <h3 class="text-2xl font-semibold mb-4 text-text-light">پۆشاکی مۆدێرن</h3>
+                        <p class="text-text-dark">کۆمەڵێک پۆشاکی نوێ و شیک بۆ پیاوان، ژنان و منداڵان.</p>
+                        <a href="#" class="mt-4 inline-block text-accent-color hover:text-accent-hover-color transition-colors duration-300 font-medium">زیاتر بزانە &rarr;</a>
+                    </div>
+
+                    <!-- Product Card 3 -->
+                    <div class="bg-secondary-color p-8 rounded-lg shadow-xl border border-border-color hover:border-accent-color transition-all duration-300 section-reveal group" style="transition-delay: 0.2s;">
+                        <img src="https://picsum.photos/seed/product_home/400/300" alt="کەرەستەی ماڵ" class="w-full h-48 object-cover rounded-md mb-4 group-hover:scale-105 transition-transform duration-300">
+                        <h3 class="text-2xl font-semibold mb-4 text-text-light">کەرەستەی ماڵ و ئاشپەزخانە</h3>
+                        <p class="text-text-dark">هەموو ئەوەی بۆ ماڵ و ئاشپەزخانەکەت پێویستە.</p>
+                        <a href="#" class="mt-4 inline-block text-accent-color hover:text-accent-hover-color transition-colors duration-300 font-medium">زیاتر بزانە &rarr;</a>
+                    </div>
+
+                    <!-- Product Card 4 -->
+                    <div class="bg-secondary-color p-8 rounded-lg shadow-xl border border-border-color hover:border-accent-color transition-all duration-300 section-reveal group" style="transition-delay: 0.3s;">
+                        <img src="https://picsum.photos/seed/product_sports/400/300" alt="کەرەستەی وەرزش" class="w-full h-48 object-cover rounded-md mb-4 group-hover:scale-105 transition-transform duration-300">
+                        <h3 class="text-2xl font-semibold mb-4 text-text-light">کەرەستەی وەرزش</h3>
+                        <p class="text-text-dark">باشترین کەرەستەی وەرزشی بۆ تەندروستی و چالاکیتان.</p>
+                        <a href="#" class="mt-4 inline-block text-accent-color hover:text-accent-hover-color transition-colors duration-300 font-medium">زیاتر بزانە &rarr;</a>
+                    </div>
+
+                    <!-- Product Card 5 -->
+                    <div class="bg-secondary-color p-8 rounded-lg shadow-xl border border-border-color hover:border-accent-color transition-all duration-300 section-reveal group" style="transition-delay: 0.4s;">
+                        <img src="https://picsum.photos/seed/product_books/400/300" alt="کتێب" class="w-full h-48 object-cover rounded-md mb-4 group-hover:scale-105 transition-transform duration-300">
+                        <h3 class="text-2xl font-semibold mb-4 text-text-light">کتێب و نووسین</h3>
+                        <p class="text-text-dark">کۆمەڵێک کتێبی نوێ و جۆراوجۆر و کەرەستەی نووسین.</p>
+                        <a href="#" class="mt-4 inline-block text-accent-color hover:text-accent-hover-color transition-colors duration-300 font-medium">زیاتر بزانە &rarr;</a>
+                    </div>
+
+                    <!-- Product Card 6 -->
+                    <div class="bg-secondary-color p-8 rounded-lg shadow-xl border border-border-color hover:border-accent-color transition-all duration-300 section-reveal group" style="transition-delay: 0.5s;">
+                        <img src="https://picsum.photos/seed/product_toys/400/300" alt="یاری منداڵان" class="w-full h-48 object-cover rounded-md mb-4 group-hover:scale-105 transition-transform duration-300">
+                        <h3 class="text-2xl font-semibold mb-4 text-text-light">یاری منداڵان</h3>
+                        <p class="text-text-dark">یاری و پەلەمەنی خۆش بۆ منداڵانی هەموو تەمەنەکان.</p>
+                        <a href="#" class="mt-4 inline-block text-accent-color hover:text-accent-hover-color transition-colors duration-300 font-medium">زیاتر بزانە &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marquee Section for Brands/Partners -->
+        <section class="py-12 bg-secondary-color border-b border-border-color">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto text-center mb-8 section-reveal">
+                    <h3 class="text-2xl font-bold text-text-light">براندە هاوبەشەکانمان</h3>
+                </div>
+                <div class="marquee-container section-reveal" dir="ltr">
+                    <div class="marquee-content flex items-center gap-16 md:gap-24 py-4">
+                        <!-- Duplicate content for seamless looping -->
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Pepsi_logo.svg" alt="Brand Logo Pepsi" class="h-12 grayscale hover:grayscale-0 transition-all duration-300" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/Samsung_symbol_logo.svg" alt="Brand Logo Samsung" class="h-12 grayscale hover:grayscale-0 transition-all duration-300" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Coca-Cola_logo.svg" alt="Brand Logo Coca-Cola" class="h-12 grayscale hover:grayscale-0 transition-all duration-300" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Sony_logo_vector.svg" alt="Brand Logo Sony" class="h-12 grayscale hover:grayscale-0 transition-all duration-300" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Adidas_Logo.svg" alt="Brand Logo Adidas" class="h-12 grayscale hover:grayscale-0 transition-all duration-300" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Pepsi_logo.svg" alt="Brand Logo Pepsi" class="h-12 grayscale hover:grayscale-0 transition-all duration-300" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/Samsung_symbol_logo.svg" alt="Brand Logo Samsung" class="h-12 grayscale hover:grayscale-0 transition-all duration-300" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Coca-Cola_logo.svg" alt="Brand Logo Coca-Cola" class="h-12 grayscale hover:grayscale-0 transition-all duration-300" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Sony_logo_vector.svg" alt="Brand Logo Sony" class="h-12 grayscale hover:grayscale-0 transition-all duration-300" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Adidas_Logo.svg" alt="Brand Logo Adidas" class="h-12 grayscale hover:grayscale-0 transition-all duration-300" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="py-16 bg-primary-color border-b border-border-color" aria-labelledby="gallery-heading">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto text-center mb-12 section-reveal">
+                    <h2 id="gallery-heading" class="text-3xl sm:text-4xl font-bold mb-4 text-text-light">گەلەری وێنەکان</h2>
+                    <p class="text-lg text-text-dark">تەماشای چەند وێنەیەکی کۆگا و بەرهەمەکانمان بکە.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Gallery Item 1 -->
+                    <div class="relative group overflow-hidden rounded-lg shadow-xl section-reveal" style="transition-delay: 0s;">
+                        <img src="https://picsum.photos/seed/store_interior1/600/400" alt="ناو کۆگا 1" class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-secondary-color bg-opacity-80 flex flex-col items-center justify-center p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <h3 class="text-xl font-semibold text-text-light mb-2">ناو کۆگاکەمان</h3>
+                            <p class="text-text-dark text-center">دیمەنێکی ناوەوەی کۆگا پاک و ڕێک و پێکەکەمان.</p>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 2 -->
+                    <div class="relative group overflow-hidden rounded-lg shadow-xl section-reveal" style="transition-delay: 0.1s;">
+                        <img src="https://picsum.photos/seed/store_product_display/600/400" alt="نمایشکردنی بەرهەم" class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-secondary-color bg-opacity-80 flex flex-col items-center justify-center p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <h3 class="text-xl font-semibold text-text-light mb-2">نمایشکردنی بەرهەم</h3>
+                            <p class="text-text-dark text-center">چۆن بەرهەمەکانمان بە جوانی نمایش دەکرێن.</p>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 3 -->
+                    <div class="relative group overflow-hidden rounded-lg shadow-xl section-reveal" style="transition-delay: 0.2s;">
+                        <img src="https://picsum.photos/seed/store_exterior/600/400" alt="دەرەوەی کۆگا" class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-secondary-color bg-opacity-80 flex flex-col items-center justify-center p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <h3 class="text-xl font-semibold text-text-light mb-2">دەرەوەی کۆگا</h3>
+                            <p class="text-text-dark text-center">دیمەنێکی دەرەوەی بیناکەمان.</p>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 4 -->
+                    <div class="relative group overflow-hidden rounded-lg shadow-xl section-reveal" style="transition-delay: 0.3s;">
+                        <img src="https://picsum.photos/seed/store_staff/600/400" alt="کارمەندان" class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-secondary-color bg-opacity-80 flex flex-col items-center justify-center p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <h3 class="text-xl font-semibold text-text-light mb-2">تیمی کارمەندان</h3>
+                            <p class="text-text-dark text-center">تیمێکی دڵسۆز و پسپۆڕ بۆ خزمەتکردنی ئێوە.</p>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 5 -->
+                    <div class="relative group overflow-hidden rounded-lg shadow-xl section-reveal" style="transition-delay: 0.4s;">
+                        <img src="https://picsum.photos/seed/store_packaging/600/400" alt="پاکەتکردن" class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-secondary-color bg-opacity-80 flex flex-col items-center justify-center p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <h3 class="text-xl font-semibold text-text-light mb-2">پڕۆسەی پاکەتکردن</h3>
+                            <p class="text-text-dark text-center">دڵنیایی لە پاکەتکردنێکی سەلامەت و کوالیتی.</p>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 6 -->
+                    <div class="relative group overflow-hidden rounded-lg shadow-xl section-reveal" style="transition-delay: 0.5s;">
+                        <img src="https://picsum.photos/seed/store_delivery/600/400" alt="گەیاندن" class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-secondary-color bg-opacity-80 flex flex-col items-center justify-center p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <h3 class="text-xl font-semibold text-text-light mb-2">خزمەتگوزاری گەیاندن</h3>
+                            <p class="text-text-dark text-center">گەیاندنی خێرا و سەلامەت بۆ هەموو شوێنێک.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-16 bg-secondary-color border-b border-border-color" aria-labelledby="testimonials-heading">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto text-center mb-12 section-reveal">
+                    <h2 id="testimonials-heading" class="text-3xl sm:text-4xl font-bold mb-4 text-text-light">ڕای کڕیارانمان</h2>
+                    <p class="text-lg text-text-dark">بزانە کڕیارە بەڕێزەکانمان چی دەڵێن دەربارەی کۆگای حاجی.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Testimonial Card 1 -->
+                    <div class="bg-primary-color p-8 rounded-lg shadow-xl border border-border-color section-reveal group" style="transition-delay: 0s;">
+                        <p class="text-lg text-text-dark italic mb-6">"باشترین شوێن بۆ کڕینی کاڵای کوالیتی بە نرخێکی زۆر گونجاو. خزمەتگوزارییەکەیان نایابە و زۆر دڵنیام لێیان!"</p>
+                        <div class="flex items-center justify-end" dir="ltr"> <!-- Ensure flex items are in order but content aligns right -->
+                            <div>
+                                <p class="font-semibold text-text-light text-right">ئەحمەد فازڵ</p>
+                                <p class="text-sm text-text-dark text-right">کڕیاری بەردەوام</p>
+                            </div>
+                            <img src="https://picsum.photos/seed/customer1/80/80" alt="Client Ahmed Fazil" class="w-12 h-12 rounded-full mr-4 border-2 border-accent-color group-hover:scale-110 transition-transform duration-300" loading="lazy">
+                        </div>
+                    </div>
+
+                    <!-- Testimonial Card 2 -->
+                    <div class="bg-primary-color p-8 rounded-lg shadow-xl border border-border-color section-reveal group" style="transition-delay: 0.1s;">
+                        <p class="text-lg text-text-dark italic mb-6">"زوو گەیشتنی داواکارییەکان و بەرهەمی زۆر باش. زۆر سوپاس بۆ کۆگای حاجی بۆ خزمەتگوزارییە باشەکەیان."</p>
+                        <div class="flex items-center justify-end" dir="ltr">
+                            <div>
+                                <p class="font-semibold text-text-light text-right">لەیلا عەبدوڵڵا</p>
+                                <p class="text-sm text-text-dark text-right">کڕیاری دڵسۆز</p>
+                            </div>
+                            <img src="https://picsum.photos/seed/customer2/80/80" alt="Client Layla Abdullah" class="w-12 h-12 rounded-full mr-4 border-2 border-accent-color group-hover:scale-110 transition-transform duration-300" loading="lazy">
+                        </div>
+                    </div>
+
+                    <!-- Testimonial Card 3 -->
+                    <div class="bg-primary-color p-8 rounded-lg shadow-xl border border-border-color section-reveal group" style="transition-delay: 0.2s;">
+                        <p class="text-lg text-text-dark italic mb-6">"بەڕاستی سەرسام بووم بە کوالیتی بەرهەمەکان و مامەڵەی باشی کارمەندان. هەرچییەکم بوێت لێرە دەیدۆزمەوە."</p>
+                        <div class="flex items-center justify-end" dir="ltr">
+                            <div>
+                                <p class="font-semibold text-text-light text-right">محەمەد کەریم</p>
+                                <p class="text-sm text-text-dark text-right">دوکاندار</p>
+                            </div>
+                            <img src="https://picsum.photos/seed/customer3/80/80" alt="Client Mohammed Karim" class="w-12 h-12 rounded-full mr-4 border-2 border-accent-color group-hover:scale-110 transition-transform duration-300" loading="lazy">
+                        </div>
+                    </div>
+
+                    <!-- Testimonial Card 4 -->
+                    <div class="bg-primary-color p-8 rounded-lg shadow-xl border border-border-color section-reveal group" style="transition-delay: 0.3s;">
+                        <p class="text-lg text-text-dark italic mb-6">"هەمیشە باشترین هەڵبژاردەی کاڵایان هەیە و نرخەکانیشیان زۆر گونجاوە. بەردەوام دەبم لە کڕین لێیان."</p>
+                        <div class="flex items-center justify-end" dir="ltr">
+                            <div>
+                                <p class="font-semibold text-text-light text-right">شیرین جەمال</p>
+                                <p class="text-sm text-text-dark text-right">مامۆستا</p>
+                            </div>
+                            <img src="https://picsum.photos/seed/customer4/80/80" alt="Client Shireen Jamal" class="w-12 h-12 rounded-full mr-4 border-2 border-accent-color group-hover:scale-110 transition-transform duration-300" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section class="py-20 bg-primary-color parallax-bg parallax-cta" aria-labelledby="cta-heading">
+            <div class="absolute inset-0 bg-primary-color bg-opacity-70"></div>
+            <div class="container mx-auto px-4 text-center relative z-10 section-reveal">
+                <h2 id="cta-heading" class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 text-text-light drop-shadow-lg">ئامادەیت بۆ دەستپێکردنی کڕین؟</h2>
+                <p class="text-xl text-text-dark mb-10 max-w-2xl mx-auto">سەردانی کۆگاکەمان بکە یان پەیوەندیمان پێوە بکە بۆ زانیاری زیاتر.</p>
+                <a href="#contact" class="shimmer-button inline-flex items-center justify-center px-10 py-4 border border-transparent text-lg font-medium rounded-md text-white bg-gradient-to-r from-gradient-start to-gradient-end hover:from-accent-hover-color hover:to-accent-color transition-all duration-300 shadow-xl">
+                    دەستپێبکەین
+                </a>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 bg-secondary-color" aria-labelledby="contact-heading">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto text-center mb-12 section-reveal">
+                    <h2 id="contact-heading" class="text-3xl sm:text-4xl font-bold mb-4 text-text-light">پەیوەندیمان پێوە بکە</h2>
+                    <p class="text-lg text-text-dark">بۆ هەر پرسیارێک یان داواکارییەک، تیمی کۆگای حاجی ئامادەن یارمەتیتان بدەن.</p>
+                </div>
+
+                <div class="max-w-2xl mx-auto bg-primary-color p-8 rounded-lg shadow-xl border border-border-color section-reveal">
+                    <form action="#" method="POST" class="space-y-6" dir="rtl">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-text-dark mb-2">ناو</label>
+                            <input type="text" id="name" name="name" required class="block w-full px-4 py-2 border border-border-color rounded-md bg-secondary-color text-text-light focus:ring-accent-color focus:border-accent-color transition-all duration-300 text-right" placeholder="ناوتان بنووسن">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-text-dark mb-2">ئیمەیڵ</label>
+                            <input type="email" id="email" name="email" required class="block w-full px-4 py-2 border border-border-color rounded-md bg-secondary-color text-text-light focus:ring-accent-color focus:border-accent-color transition-all duration-300 text-right" placeholder="ئیمەیڵتان بنووسن">
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-text-dark mb-2">بابەت</label>
+                            <input type="text" id="subject" name="subject" required class="block w-full px-4 py-2 border border-border-color rounded-md bg-secondary-color text-text-light focus:ring-accent
